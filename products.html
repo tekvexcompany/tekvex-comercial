@@ -9,7 +9,7 @@
   <title>Products — TekVex Labs</title>
   <meta
     name="description"
-    content="Browse TekVex Labs technical products: practical digital laboratories in cybersecurity, Qubes OS, Linux, privacy and low-level programming."
+    content="Explore practical technical labs in cybersecurity, Linux, networking, programming and infrastructure. Independent, focused resources from TekVex Labs."
   />
   <link rel="canonical" href="https://www.tekvexloja.com/products.html" />
 
@@ -78,19 +78,37 @@
   <main id="main-content">
     <section class="hero" style="padding-bottom: var(--space-16)">
       <div class="container">
-        <span class="mono-label mono-label--accent">TEKVEX LABS / CATALOG</span>
-        <h1 style="margin-top: var(--space-4)">Technical Products</h1>
-        <p class="lede" style="margin-top: var(--space-6)">
-          Practical resources designed to turn complex concepts into structured, hands-on knowledge. Each lab is a
-          self-contained, practical resource — not a video course, not a subscription.
+        <span class="mono-label mono-label--accent">TEKVEX LABS / FIELD GUIDE SERIES</span>
+        <h1 class="catalog-title">A clearer way to master complex systems.</h1>
+        <p class="lede catalog-intro">
+          Focused technical labs for people who prefer understanding the system to memorizing the steps. Choose a field,
+          find your next challenge and learn at your own pace.
         </p>
+        <div class="catalog-stats" aria-label="Catalog highlights">
+          <div><strong>14</strong><span>Technical labs</span></div>
+          <div><strong>10</strong><span>Fields of practice</span></div>
+          <div><strong>Self-paced</strong><span>Learn on your schedule</span></div>
+        </div>
       </div>
     </section>
 
-    <section class="section section--tight">
+    <section class="section catalog-section">
       <div class="container">
+        <div class="catalog-toolbar">
+          <div class="catalog-search-wrap">
+            <label for="catalog-search" class="mono-label">Find your next lab</label>
+            <input id="catalog-search" class="catalog-search" type="search" placeholder="Try “Linux” or “security”" autocomplete="off" data-catalog-search>
+          </div>
+          <p class="catalog-count mono-label" aria-live="polite" data-catalog-count>14 products</p>
+        </div>
+        <div class="catalog-filters" aria-label="Filter products by field" data-category-filters></div>
         <div class="grid product-grid" id="product-grid-full">
           <!-- Populated from js/products.js at runtime -->
+        </div>
+        <div class="catalog-empty bracket-frame" data-catalog-empty hidden>
+          <span class="mono-label mono-label--accent">NO MATCHING LABS</span>
+          <h2>Try another search.</h2>
+          <p>Clear the search or choose a different field to see more technical resources.</p>
         </div>
       </div>
     </section>
@@ -137,5 +155,6 @@
 
   <script src="js/products.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script src="js/catalog.js" defer></script></body>
+  <script src="js/catalog.js" defer></script>
+</body>
 </html>
