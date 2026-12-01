@@ -23,3 +23,5 @@ build/
 # Local tooling
 .vscode/
 .idea/
+.vercel
+.env*
