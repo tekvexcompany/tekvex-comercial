@@ -66,7 +66,7 @@
     addClass(link, "btn btn-secondary btn-block");
     link.style.marginTop = "0.75rem";
     link.href = "product.html?slug=" + encodeURIComponent(product.slug);
-    link.textContent = "View Product";
+    link.textContent = "Explore offer & details";
     link.dataset.trackView = product.id;
     link.addEventListener("click", function () {
       if (window.TekVexAnalytics) {

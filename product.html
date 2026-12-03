@@ -32,6 +32,7 @@
   />
 
   <link rel="stylesheet" href="css/styles.css" />
+  <meta name="theme-color" content="#080b0e" />
 
   <style>
     /* Page-specific additions kept local since they only apply to this template */
@@ -47,70 +48,10 @@
     .breadcrumb a { color: var(--fog); }
     .breadcrumb a:hover { color: var(--paper); }
 
-    .product-hero-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: var(--space-8);
-      align-items: start;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: var(--space-16);
-      margin-bottom: var(--space-16);
-    }
-    .product-hero-side {
-      padding: var(--space-6);
-      min-width: 220px;
-    }
-    .product-hero-side .product-price { font-size: 1.6rem; display: block; margin-bottom: var(--space-4); }
-    .product-hero-side .btn { margin-bottom: var(--space-3); }
-
-    .learn-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .learn-card { padding: var(--space-6); }
-    .learn-card h3 { font-size: 1.05rem; margin-bottom: var(--space-2); }
-    .learn-card p { font-size: 0.88rem; }
-
-    .included-list, .requirements-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-    .included-list li, .requirements-list li {
-      display: flex;
-      align-items: baseline;
-      gap: var(--space-3);
-      font-size: 0.95rem;
-      color: var(--fog);
-    }
-    .included-list li::before, .requirements-list li::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      background-color: var(--signal);
-      flex-shrink: 0;
-      transform: translateY(-2px);
-    }
-
-    .two-col { grid-template-columns: 1fr 1fr; align-items: start; }
-
-    .faq-item {
-      padding: var(--space-6);
-      margin-bottom: var(--space-4);
-    }
-    .faq-item h3 { font-size: 1rem; margin-bottom: var(--space-2); }
-    .faq-item p { font-size: 0.92rem; }
-
-    .final-cta {
-      text-align: center;
-      padding: var(--space-16) var(--space-6);
-    }
-    .final-cta h2 { margin-bottom: var(--space-6); }
-
-    .not-found { padding: var(--space-16) 0; text-align: center; }
-    .not-found h1 { margin-bottom: var(--space-4); }
-
-    @media (max-width: 780px) {
-      .product-hero-grid { grid-template-columns: 1fr; }
-      .two-col { grid-template-columns: 1fr; }
-    }
+    .breadcrumb { font: .72rem var(--font-mono); color: var(--fog-dim); display:flex; gap:.55rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .breadcrumb a { color:var(--fog); }
+    .not-found { padding:var(--space-16) 0; text-align:center; }
+    .not-found h1 { margin-bottom:var(--space-4); }
   </style>
 </head>
 <body>
