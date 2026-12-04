@@ -21,7 +21,7 @@
     content="Practical digital laboratories in cybersecurity, Qubes OS, Linux, privacy and low-level programming."
   />
   <meta property="og:url" content="https://www.tekvexloja.com/products.html" />
-  <meta property="og:image" content="https://www.tekvexloja.com/assets/og-cover.jpg" />
+  <meta property="og:image" content="https://www.tekvexloja.com/assets/og-cover.svg" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Products — TekVex Labs" />
@@ -29,7 +29,7 @@
     name="twitter:description"
     content="Practical digital laboratories in cybersecurity, Qubes OS, Linux, privacy and low-level programming."
   />
-  <meta name="twitter:image" content="https://www.tekvexloja.com/assets/og-cover.jpg" />
+  <meta name="twitter:image" content="https://www.tekvexloja.com/assets/og-cover.svg" />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
@@ -101,6 +101,15 @@
           <p class="catalog-count mono-label" aria-live="polite" data-catalog-count>18 products</p>
         </div>
         <div class="catalog-filters" aria-label="Filter products by field" data-category-filters></div>
+        <div class="catalog-filters" aria-label="Filter products by technical level" data-level-filters></div>
+        <label class="catalog-sort-label">Sort by
+          <select class="catalog-search" data-catalog-sort aria-label="Sort products">
+            <option value="featured">Featured first</option>
+            <option value="price-low">Price: low to high</option>
+            <option value="price-high">Price: high to low</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
         <div class="grid product-grid" id="product-grid-full">
           <!-- Populated from js/products.js at runtime -->
         </div>
@@ -157,3 +166,4 @@
   <script src="js/catalog.js" defer></script>
 </body>
 </html>
+

@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 9279)
+Total output lines: 589
+
 /**
  * TekVex Labs — Product Data
  * ---------------------------------------------------------------------------
@@ -7,13 +10,13 @@
  * loaded on any page (home, products listing, individual product pages)
  * without a build step.
  *
- * STRIPE INTEGRATION (IMPORTANT — READ BEFORE EDITING):
- * * Each product has a `checkoutUrl` field for the product's purchase page.
- * - Do NOT put Stripe secret keys anywhere in this file or in any frontend file.
+ * PAYHIP CHECKOUT CONFIGURATION (IMPORTANT — READ BEFORE EDITING):
+ * * Each product has a `checkoutUrl` field for its individual Payhip purchase page. Leave it empty until that exact product has a verified URL.
+ * - Do NOT put payment secrets or credentials anywhere in this file or frontend assets.
  * - Do NOT build a custom card form. All payment collection happens on
- *   Stripe's own hosted Checkout page.
- * - When a real Stripe Payment Link / Checkout Session URL exists for a
- *  * product, set the `checkoutUrl` field to the appropriate purchase URL.
+ *   Payhip's own hosted checkout page.
+ * - When an individual Payhip purchase URL exists for a product, set only
+ *   that product's `checkoutUrl` field to the verified URL.
  *   Nothing else needs to change — every "Get Access" / "View Product"
  *   button reads from this field automatically.
  */
@@ -26,8 +29,8 @@ const TEKVEX_PRODUCTS = [
     category: "Cybersecurity",
     format: "Guided technical lab",
     level: "Beginner–Intermediate",
-    price: "$29",
-    priceValue: 29,
+    price: "$249.00",
+    priceValue: 249,
     currency: "USD",
     featured: true, // Shown in the "Featured Lab" section on the homepage
     shortDescription:
@@ -90,7 +93,7 @@ const TEKVEX_PRODUCTS = [
         a: "No. It's a written technical guide and lab, designed to be followed at your own pace and referenced later.",
       },
     ],
-    checkoutUrl: "https://payhip.com/b/gsdq6",
+    checkoutUrl: "",
   },
   {
     id: "linux-security",
@@ -99,8 +102,8 @@ const TEKVEX_PRODUCTS = [
     category: "Linux / Security",
     format: "Hands-on security lab",
     level: "Intermediate",
-    price: "$39",
-    priceValue: 39,
+    price: "$349.00",
+    priceValue: 349,
     currency: "USD",
     featured: false,
     shortDescription:
@@ -133,7 +136,7 @@ const TEKVEX_PRODUCTS = [
         a: "The core concepts apply across distributions; examples are shown on widely-used systems and noted where behavior differs.",
       },
     ],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE",
+    checkoutUrl: "",
   },
   {
     id: "cybersecurity-foundations",
@@ -142,8 +145,8 @@ const TEKVEX_PRODUCTS = [
     category: "Cybersecurity",
     format: "Self-paced course + lab",
     level: "Beginner",
-    price: "$49",
-    priceValue: 49,
+    price: "$149.00",
+    priceValue: 149,
     currency: "USD",
     featured: false,
     shortDescription:
@@ -165,7 +168,7 @@ const TEKVEX_PRODUCTS = [
         a: "No. This is a self-paced technical resource, not a certification or accredited course.",
       },
     ],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE",
+    checkoutUrl: "",
   },
   {
     id: "c-lowlevel",
@@ -174,8 +177,8 @@ const TEKVEX_PRODUCTS = [
     category: "Programming / Low-Level",
     format: "Code lab + field guide",
     level: "Intermediate",
-    price: "$39",
-    priceValue: 39,
+    price: "$299.00",
+    priceValue: 299,
     currency: "USD",
     featured: false,
     shortDescription:
@@ -198,7 +201,7 @@ const TEKVEX_PRODUCTS = [
         a: "No. You need general programming experience; C fundamentals are taught from the ground up in the context of the low-level concepts.",
       },
     ],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE",
+    checkoutUrl: "",
   },
   {
     id: "networking-fundamentals",
@@ -207,8 +210,8 @@ const TEKVEX_PRODUCTS = [
     category: "Networking",
     format: "Guided network lab",
     level: "Beginner–Intermediate",
-    price: "$39",
-    priceValue: 39,
+    price: "$199.00",
+    priceValue: 199,
     currency: "USD",
     featured: false,
     shortDescription: "Build a practical mental model of how devices find, reach and communicate with one another.",
@@ -223,7 +226,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Network mapping exercises", "Troubleshooting worksheets", "Command reference"],
     faq: [{ q: "Do I need network hardware?", a: "No. The exercises use everyday network access and standard command-line tools; optional diagrams help you map your own setup." }],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE",
+    checkoutUrl: "",
   },
   {
     id: "web-application-security",
@@ -232,8 +235,8 @@ const TEKVEX_PRODUCTS = [
     category: "Cybersecurity",
     format: "Secure engineering lab",
     level: "Intermediate",
-    price: "$49",
-    priceValue: 49,
+    price: "$399.00",
+    priceValue: 399,
     currency: "USD",
     featured: true,
     shortDescription: "Study the trust boundaries, request flows and defensive controls behind safer web applications.",
@@ -248,7 +251,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Controlled review exercises", "Application security checklist", "Reference glossary"],
     faq: [{ q: "Does this teach attacks against live websites?", a: "No. The material focuses on defensive understanding and controlled examples. Practice only in environments you own or are authorized to assess." }],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE",
+    checkoutUrl: "",
   },
   {
     id: "docker-container-security",
@@ -257,8 +260,8 @@ const TEKVEX_PRODUCTS = [
     category: "Cloud / Infrastructure",
     format: "Container hardening lab",
     level: "Intermediate",
-    price: "$39",
-    priceValue: 39,
+    price: "$349.00",
+    priceValue: 349,
     currency: "USD",
     featured: true,
     shortDescription: "Understand container boundaries and build safer image, runtime and configuration practices.",
@@ -273,7 +276,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Container hardening checklist", "Configuration exercises", "Command reference"],
     faq: [{ q: "Do I need a cloud account?", a: "No. The lab is designed for a local container runtime; cloud deployment is not required." }],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE",
+    checkoutUrl: "",
   },
   {
     id: "git-secure-workflow",
@@ -282,8 +285,8 @@ const TEKVEX_PRODUCTS = [
     category: "Software Engineering",
     format: "Developer workflow course",
     level: "Beginner–Intermediate",
-    price: "$29",
-    priceValue: 29,
+    price: "$199.00",
+    priceValue: 199,
     currency: "USD",
     featured: false,
     shortDescription: "Build a safer, clearer development workflow with Git, reviews and practical secret handling.",
@@ -292,79 +295,7 @@ const TEKVEX_PRODUCTS = [
     requirements: ["A computer with Git installed", "Basic familiarity with files and a terminal", "No team repository required"],
     learn: [
       { title: "Branching and Commits", detail: "Create focused changes that are easier to review and maintain." },
-      { title: "Code Review", detail: "Use a practical review sequence to catch defects and risky changes." },
-      { title: "Secret Hygiene", detail: "Avoid committing credentials and respond appropriately if one is exposed." },
-      { title: "Release Readiness", detail: "Use a lightweight checklist before changes reach users." },
-    ],
-    included: ["Technical guide (PDF)", "Workflow exercises", "Review checklist", "Git command reference"],
-    faq: [{ q: "Can I use this on a personal project?", a: "Yes. The workflow applies to both individual projects and collaborative repositories." }],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE",
-  },
-  {
-    id: "linux-networking-firewall",
-    slug: "linux-networking-firewall-lab",
-    name: "Linux Networking & Firewall Lab",
-    category: "Linux / Networking",
-    format: "Guided configuration lab",
-    level: "Intermediate",
-    price: "$39",
-    priceValue: 39,
-    currency: "USD",
-    featured: false,
-    shortDescription: "Inspect Linux network configuration and build understandable, testable firewall rules.",
-    description: "Connect Linux networking concepts to the tools and configuration used on real systems. Inspect interfaces and routes, reason about packet filtering, and make controlled firewall changes with a clear plan for testing and recovery.",
-    audience: "For Linux users, developers and administrators who want to manage host networking and firewall behavior with confidence.",
-    requirements: ["Working knowledge of the Linux command line", "A Linux virtual machine or test system", "Administrator access in a disposable lab environment"],
-    learn: [
-      { title: "Interfaces and Routes", detail: "Read the active network configuration and trace expected paths." },
-      { title: "Firewall Concepts", detail: "Understand rule order, policy and stateful traffic handling." },
-      { title: "Safe Rule Changes", detail: "Plan changes with validation and a way to restore connectivity." },
-      { title: "Network Diagnostics", detail: "Combine system tools to investigate a connection step by step." },
-    ],
-    included: ["Technical guide (PDF)", "Firewall planning worksheet", "Hands-on lab scenarios", "Command reference"],
-    faq: [{ q: "Can I practice on my main computer?", a: "A virtual machine or disposable test system is recommended so firewall experiments cannot interrupt your normal connectivity." }],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE",
-  },
-  {
-    id: "python-security-automation",
-    slug: "python-security-automation-lab",
-    name: "Python for Security Automation Lab",
-    category: "Programming / Security",
-    format: "Automation course + lab",
-    level: "Beginner–Intermediate",
-    price: "$39",
-    priceValue: 39,
-    currency: "USD",
-    featured: true,
-    shortDescription: "Use small, maintainable Python scripts to make routine defensive work more repeatable.",
-    description: "Learn to build modest security automation tools with clear inputs, useful output and safe defaults. Work with files and structured data, inspect logs, make requests to documented APIs and handle errors without turning a quick script into an opaque system.",
-    audience: "For technical learners with basic programming familiarity who want to automate repeatable defensive and operational tasks.",
-    requirements: ["Python 3 installed", "Basic programming concepts", "A local environment for running scripts"],
-    learn: [
-      { title: "Reliable File Processing", detail: "Read and transform common text and structured data formats." },
-      { title: "Log Analysis", detail: "Extract useful signals from records using clear, testable steps." },
-      { title: "API Fundamentals", detail: "Work with documented endpoints and handle responses safely." },
-      { title: "Safe Automation", detail: "Add validation, error handling and boundaries to small tools." },
-    ],
-    included: ["Technical guide (PDF)", "Script-building exercises", "Starter examples", "Automation checklist"],
-    faq: [{ q: "Is this an offensive security toolkit?", a: "No. The examples focus on routine defensive analysis and authorized systems." }],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE",
-  },
-  {
-    id: "digital-forensics-fundamentals",
-    slug: "digital-forensics-fundamentals-lab",
-    name: "Digital Forensics Fundamentals Lab",
-    category: "Cybersecurity / Forensics",
-    format: "Forensics fundamentals course",
-    level: "Beginner–Intermediate",
-    price: "$49",
-    priceValue: 49,
-    currency: "USD",
-    featured: false,
-    shortDescription: "Practice careful evidence handling, integrity checks and first-pass analysis of digital artifacts.",
-    description: "An introductory, process-first lab for understanding digital evidence. Learn how to preserve originals, record handling steps, calculate and compare hashes, inspect metadata and interpret basic logs using supplied or self-created sample files.",
-    audience: "For security learners, IT practitioners and technical professionals seeking a responsible introduction to forensic workflows.",
-    requirements: ["Basic computer literacy", "A computer with a terminal or file utility", "Sample files supplied or created for practice"],
+      { tit…1279 tokens truncated… files supplied or created for practice"],
     learn: [
       { title: "Evidence Integrity", detail: "Use hashes and careful handling to detect unintended changes." },
       { title: "Documentation", detail: "Record provenance, actions and observations in a repeatable way." },
@@ -373,7 +304,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Sample artifact exercises", "Evidence handling worksheet", "Reference glossary"],
     faq: [{ q: "Can this replace professional forensic training?", a: "No. It is an educational introduction and does not qualify someone to conduct formal investigations or provide expert testimony." }],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE",
+    checkoutUrl: "",
   },
   {
     id: "threat-modeling",
@@ -382,8 +313,8 @@ const TEKVEX_PRODUCTS = [
     category: "Cybersecurity",
     format: "Architecture workshop",
     level: "Intermediate",
-    price: "$39",
-    priceValue: 39,
+    price: "$499.00",
+    priceValue: 499,
     currency: "USD",
     featured: false,
     shortDescription: "Turn system diagrams and product goals into prioritized, actionable security questions.",
@@ -398,7 +329,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "System modeling worksheets", "Review prompts", "Facilitator checklist"],
     faq: [{ q: "Do I need a specific threat modeling framework?", a: "No. The lab teaches a repeatable reasoning process and introduces common terminology without requiring a particular tool." }],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE",
+    checkoutUrl: "",
   },
   {
     id: "secure-home-network",
@@ -407,8 +338,8 @@ const TEKVEX_PRODUCTS = [
     category: "Networking / Privacy",
     format: "Practical network guide",
     level: "Beginner",
-    price: "$29",
-    priceValue: 29,
+    price: "$199.00",
+    priceValue: 199,
     currency: "USD",
     featured: false,
     shortDescription: "Review a home network, understand common settings and make practical, low-risk improvements.",
@@ -423,7 +354,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Home network inventory sheet", "Configuration checklist", "Plain-language glossary"],
     faq: [{ q: "Will this work with any router?", a: "The concepts are broadly applicable, though menu names and available options vary by manufacturer and model." }],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE",
+    checkoutUrl: "",
   },
   {
     id: "memory-binary-analysis",
@@ -432,8 +363,8 @@ const TEKVEX_PRODUCTS = [
     category: "Programming / Low-Level",
     format: "Low-level systems lab",
     level: "Intermediate",
-    price: "$49",
-    priceValue: 49,
+    price: "$599.00",
+    priceValue: 599,
     currency: "USD",
     featured: false,
     shortDescription: "Build a grounded understanding of bytes, executable structure and basic binary inspection.",
@@ -448,7 +379,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Compiled sample exercises", "Tool command reference", "Analysis worksheet"],
     faq: [{ q: "Do I need reverse engineering experience?", a: "No. The lab introduces basic binary inspection and is not a full reverse engineering or malware analysis course." }],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE",
+    checkoutUrl: "",
   },
   {
     id: "ai-agents-engineering-course",
@@ -457,7 +388,8 @@ const TEKVEX_PRODUCTS = [
     category: "AI / Automation",
     format: "Self-paced course + build labs",
     level: "Intermediate",
-    price: "Request pricing",
+    price: "$1299.00",
+    priceValue: 1299,
     currency: "USD",
     featured: false,
     shortDescription: "Design useful AI agents with clear tools, bounded permissions, evaluation and human oversight.",
@@ -477,7 +409,7 @@ const TEKVEX_PRODUCTS = [
       { q: "Does this include a hosted AI agent?", a: "No. It is a course and implementation kit for building and evaluating your own agent workflow." },
       { q: "Do I need a paid model API?", a: "The design material can be followed without one. Some optional implementation exercises may require an account with your chosen provider." }
     ],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE"
+    checkoutUrl: ""
   },
   {
     id: "distributed-systems-lab",
@@ -486,7 +418,8 @@ const TEKVEX_PRODUCTS = [
     category: "Distributed Systems",
     format: "Scenario-based systems lab",
     level: "Intermediate–Advanced",
-    price: "Request pricing",
+    price: "$999.00",
+    priceValue: 999,
     currency: "USD",
     featured: false,
     shortDescription: "Explore queues, retries, consistency and failure recovery by tracing realistic service scenarios.",
@@ -506,7 +439,7 @@ const TEKVEX_PRODUCTS = [
       { q: "Is this tied to a specific cloud platform?", a: "No. The core models are platform-neutral; examples focus on broadly used service patterns." },
       { q: "Will I deploy a production system?", a: "The lab develops design and operational reasoning. It does not provide hosted infrastructure or production deployment." }
     ],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE"
+    checkoutUrl: ""
   },
   {
     id: "ai-agent-starter-kit",
@@ -515,7 +448,8 @@ const TEKVEX_PRODUCTS = [
     category: "AI / Developer Tools",
     format: "Downloadable architecture and code templates",
     level: "Intermediate",
-    price: "Request pricing",
+    price: "$899.00",
+    priceValue: 899,
     currency: "USD",
     featured: false,
     shortDescription: "A practical blueprint pack for prototyping bounded, observable AI agents in your own stack.",
@@ -534,7 +468,7 @@ const TEKVEX_PRODUCTS = [
       { q: "Is this a ready-to-run autonomous agent?", a: "No. It is a reusable design and implementation starter kit. You adapt, build and operate the agent in your environment." },
       { q: "Are API credits included?", a: "No. Any provider usage is arranged and billed directly through the provider you select." }
     ],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE"
+    checkoutUrl: ""
   },
   {
     id: "distributed-architecture-course",
@@ -543,7 +477,8 @@ const TEKVEX_PRODUCTS = [
     category: "Software Architecture",
     format: "Self-paced architecture course",
     level: "Intermediate",
-    price: "Request pricing",
+    price: "$1499.00",
+    priceValue: 1499,
     currency: "USD",
     featured: false,
     shortDescription: "Turn product needs into clear service boundaries, data flows and operational tradeoffs.",
@@ -562,7 +497,7 @@ const TEKVEX_PRODUCTS = [
       { q: "Is this a certification course?", a: "No. It is practical learning material and does not issue an accredited certification." },
       { q: "Does it focus on microservices only?", a: "No. The course compares service-based and simpler architectures so the design can fit the problem." }
     ],
-    checkoutUrl: "STRIPE_CHECKOUT_URL_HERE"
+    checkoutUrl: ""
   },
 ];
 
@@ -582,3 +517,4 @@ function getFeaturedProduct() {
 function getProductBySlug(slug) {
   return TEKVEX_PRODUCTS.find((product) => product.slug === slug) || null;
 }
+

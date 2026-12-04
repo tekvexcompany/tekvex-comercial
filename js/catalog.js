@@ -94,11 +94,14 @@
     const grid = document.getElementById("product-grid-full");
     const search = document.querySelector("[data-catalog-search]");
     const filters = document.querySelector("[data-category-filters]");
+    const levelFilters = document.querySelector("[data-level-filters]");
+    const sort = document.querySelector("[data-catalog-sort]");
     const resultCount = document.querySelector("[data-catalog-count]");
     const emptyState = document.querySelector("[data-catalog-empty]");
     if (!grid || !search || !filters) return;
 
     let selectedCategory = "All products";
+    let selectedLevel = "All levels";
     const categories = ["All products"].concat(Array.from(new Set(TEKVEX_PRODUCTS.map(function (product) {
       return product.category;
     }))));
@@ -119,11 +122,37 @@
       filters.appendChild(button);
     });
 
+    if (levelFilters) {
+      ["All levels"].concat(Array.from(new Set(TEKVEX_PRODUCTS.map(function (product) { return product.level; })))).forEach(function (level) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "catalog-filter";
+        button.textContent = level;
+        button.setAttribute("aria-pressed", level === selectedLevel ? "true" : "false");
+        button.addEventListener("click", function () {
+          selectedLevel = level;
+          levelFilters.querySelectorAll("button").forEach(function (item) {
+            item.setAttribute("aria-pressed", item.textContent === selectedLevel ? "true" : "false");
+          });
+          update();
+        });
+        levelFilters.appendChild(button);
+      });
+    }
+
     function update() {
       const term = search.value.trim().toLowerCase();
       const visibleProducts = TEKVEX_PRODUCTS.filter(function (product) {
         const searchable = [product.name, product.category, product.level, product.shortDescription].join(" ").toLowerCase();
-        return (selectedCategory === "All products" || product.category === selectedCategory) && searchable.includes(term);
+        return (selectedCategory === "All products" || product.category === selectedCategory) &&
+          (selectedLevel === "All levels" || product.level === selectedLevel) && searchable.includes(term);
+      });
+      const sortMode = sort ? sort.value : "featured";
+      visibleProducts.sort(function (left, right) {
+        if (sortMode === "price-low") return left.priceValue - right.priceValue;
+        if (sortMode === "price-high") return right.priceValue - left.priceValue;
+        if (sortMode === "name") return left.name.localeCompare(right.name);
+        return Number(right.featured) - Number(left.featured) || TEKVEX_PRODUCTS.indexOf(left) - TEKVEX_PRODUCTS.indexOf(right);
       });
       renderGrid("product-grid-full", visibleProducts);
       if (resultCount) resultCount.textContent = visibleProducts.length + (visibleProducts.length === 1 ? " product" : " products");
@@ -132,6 +161,7 @@
     }
 
     search.addEventListener("input", update);
+    if (sort) sort.addEventListener("change", update);
     update();
   }
 
@@ -149,7 +179,9 @@
     if (!checkoutUrl) {
       link.href = "#";
       link.setAttribute("aria-disabled", "true");
-      link.title = "Checkout not yet configured";
+      link.title = "Purchase link coming soon";
+      link.textContent = "Purchase link coming soon";
+      link.classList.add("is-disabled");
       link.addEventListener("click", function (event) {
         event.preventDefault();
       });
@@ -236,3 +268,4 @@
     renderFeaturedProduct();
   });
 })();
+

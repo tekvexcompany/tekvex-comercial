@@ -24,10 +24,10 @@
   // (format: https://wa.me/<countrycode+number>) when available.
   const WHATSAPP_URL = "WHATSAPP_URL_HERE";
 
-  const TRUSTED_CHECKOUT_HOSTS = new Set(["payhip.com", "www.payhip.com", "checkout.stripe.com", "buy.stripe.com"]);
+  const TRUSTED_CHECKOUT_HOSTS = new Set(["payhip.com", "www.payhip.com"]);
 
   function getSafeCheckoutUrl(value) {
-    if (typeof value !== "string" || !value || value === "STRIPE_CHECKOUT_URL_HERE") return "";
+    if (typeof value !== "string" || !value) return "";
     try {
       const url = new URL(value, SITE_URL);
       if (url.protocol !== "https:") return "";
@@ -181,8 +181,8 @@
    * BUY / CHECKOUT BUTTONS
    * Any element with [data-checkout-url] redirects to that URL on click,
    * after firing a checkout_redirect analytics event. Buttons pointing at
-   * the unconfigured "STRIPE_CHECKOUT_URL_HERE" placeholder are disabled
-   * so nothing breaks (or silently fails) before Stripe is wired up.
+   * an unconfigured product checkout URL are disabled
+   * so nothing breaks (or silently fails) before Payhip is configured.
    * ------------------------------------------------------------------- */
   function initCheckoutButtons() {
     const buttons = document.querySelectorAll("[data-checkout-url]");
@@ -191,7 +191,7 @@
     buttons.forEach(function (button) {
       const url = getSafeCheckoutUrl(button.getAttribute("data-checkout-url"));
 
-      if (!url || url === "STRIPE_CHECKOUT_URL_HERE") {
+      if (!url) {
         button.setAttribute("aria-disabled", "true");
         button.setAttribute("title", "Checkout not yet configured");
         button.addEventListener("click", function (event) {
@@ -229,3 +229,4 @@
   // Exposed for reuse on other pages (e.g. products.html, product template)
   window.TekVexSite = { SITE_URL: SITE_URL, getSafeCheckoutUrl: getSafeCheckoutUrl };
 })();
+

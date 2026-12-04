@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">TekVex Labs — Practical technical education</title>
+  <desc id="desc">Engineering-focused courses, technical labs, and implementation kits.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090d0b"/><stop offset="1" stop-color="#17231b"/></linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0v36" fill="none" stroke="#8ccda4" stroke-opacity=".08"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v630H0z"/><path fill="url(#grid)" d="M0 0h1200v630H0z"/>
+  <path d="M78 80h1044v470H78z" fill="none" stroke="#94d8aa" stroke-opacity=".45"/>
+  <path d="M78 80h86M78 80v86M1122 550h-86m86 0v-86" fill="none" stroke="#a7e8b9" stroke-width="4"/>
+  <text x="128" y="180" fill="#a7e8b9" font-family="monospace" font-size="20" letter-spacing="5">TEKVEX LABS / TECHNICAL LEARNING SYSTEMS</text>
+  <text x="128" y="310" fill="#f2f5f0" font-family="Arial,sans-serif" font-size="80" font-weight="700" letter-spacing="-3">Build a deeper</text>
+  <text x="128" y="400" fill="#f2f5f0" font-family="Arial,sans-serif" font-size="80" font-weight="700" letter-spacing="-3">understanding of systems.</text>
+  <text x="130" y="480" fill="#aeb8b0" font-family="Arial,sans-serif" font-size="25">Practical courses · Guided labs · Engineering kits</text>
+  <circle cx="1040" cy="160" r="18" fill="#9be3b0"/><circle cx="1040" cy="160" r="36" fill="none" stroke="#9be3b0" stroke-opacity=".45"/>
+</svg>
+
