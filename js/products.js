@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 9279)
-Total output lines: 589
-
 /**
  * TekVex Labs — Product Data
  * ---------------------------------------------------------------------------
@@ -295,7 +292,79 @@ const TEKVEX_PRODUCTS = [
     requirements: ["A computer with Git installed", "Basic familiarity with files and a terminal", "No team repository required"],
     learn: [
       { title: "Branching and Commits", detail: "Create focused changes that are easier to review and maintain." },
-      { tit…1279 tokens truncated… files supplied or created for practice"],
+      { title: "Code Review", detail: "Use a practical review sequence to catch defects and risky changes." },
+      { title: "Secret Hygiene", detail: "Avoid committing credentials and respond appropriately if one is exposed." },
+      { title: "Release Readiness", detail: "Use a lightweight checklist before changes reach users." },
+    ],
+    included: ["Technical guide (PDF)", "Workflow exercises", "Review checklist", "Git command reference"],
+    faq: [{ q: "Can I use this on a personal project?", a: "Yes. The workflow applies to both individual projects and collaborative repositories." }],
+    checkoutUrl: "",
+  },
+  {
+    id: "linux-networking-firewall",
+    slug: "linux-networking-firewall-lab",
+    name: "Linux Networking & Firewall Lab",
+    category: "Linux / Networking",
+    format: "Guided configuration lab",
+    level: "Intermediate",
+    price: "$299.00",
+    priceValue: 299,
+    currency: "USD",
+    featured: false,
+    shortDescription: "Inspect Linux network configuration and build understandable, testable firewall rules.",
+    description: "Connect Linux networking concepts to the tools and configuration used on real systems. Inspect interfaces and routes, reason about packet filtering, and make controlled firewall changes with a clear plan for testing and recovery.",
+    audience: "For Linux users, developers and administrators who want to manage host networking and firewall behavior with confidence.",
+    requirements: ["Working knowledge of the Linux command line", "A Linux virtual machine or test system", "Administrator access in a disposable lab environment"],
+    learn: [
+      { title: "Interfaces and Routes", detail: "Read the active network configuration and trace expected paths." },
+      { title: "Firewall Concepts", detail: "Understand rule order, policy and stateful traffic handling." },
+      { title: "Safe Rule Changes", detail: "Plan changes with validation and a way to restore connectivity." },
+      { title: "Network Diagnostics", detail: "Combine system tools to investigate a connection step by step." },
+    ],
+    included: ["Technical guide (PDF)", "Firewall planning worksheet", "Hands-on lab scenarios", "Command reference"],
+    faq: [{ q: "Can I practice on my main computer?", a: "A virtual machine or disposable test system is recommended so firewall experiments cannot interrupt your normal connectivity." }],
+    checkoutUrl: "",
+  },
+  {
+    id: "python-security-automation",
+    slug: "python-security-automation-lab",
+    name: "Python for Security Automation Lab",
+    category: "Programming / Security",
+    format: "Automation course + lab",
+    level: "Beginner–Intermediate",
+    price: "$249.00",
+    priceValue: 249,
+    currency: "USD",
+    featured: true,
+    shortDescription: "Use small, maintainable Python scripts to make routine defensive work more repeatable.",
+    description: "Learn to build modest security automation tools with clear inputs, useful output and safe defaults. Work with files and structured data, inspect logs, make requests to documented APIs and handle errors without turning a quick script into an opaque system.",
+    audience: "For technical learners with basic programming familiarity who want to automate repeatable defensive and operational tasks.",
+    requirements: ["Python 3 installed", "Basic programming concepts", "A local environment for running scripts"],
+    learn: [
+      { title: "Reliable File Processing", detail: "Read and transform common text and structured data formats." },
+      { title: "Log Analysis", detail: "Extract useful signals from records using clear, testable steps." },
+      { title: "API Fundamentals", detail: "Work with documented endpoints and handle responses safely." },
+      { title: "Safe Automation", detail: "Add validation, error handling and boundaries to small tools." },
+    ],
+    included: ["Technical guide (PDF)", "Script-building exercises", "Starter examples", "Automation checklist"],
+    faq: [{ q: "Is this an offensive security toolkit?", a: "No. The examples focus on routine defensive analysis and authorized systems." }],
+    checkoutUrl: "",
+  },
+  {
+    id: "digital-forensics-fundamentals",
+    slug: "digital-forensics-fundamentals-lab",
+    name: "Digital Forensics Fundamentals Lab",
+    category: "Cybersecurity / Forensics",
+    format: "Forensics fundamentals course",
+    level: "Beginner–Intermediate",
+    price: "$349.00",
+    priceValue: 349,
+    currency: "USD",
+    featured: false,
+    shortDescription: "Practice careful evidence handling, integrity checks and first-pass analysis of digital artifacts.",
+    description: "An introductory, process-first lab for understanding digital evidence. Learn how to preserve originals, record handling steps, calculate and compare hashes, inspect metadata and interpret basic logs using supplied or self-created sample files.",
+    audience: "For security learners, IT practitioners and technical professionals seeking a responsible introduction to forensic workflows.",
+    requirements: ["Basic computer literacy", "A computer with a terminal or file utility", "Sample files supplied or created for practice"],
     learn: [
       { title: "Evidence Integrity", detail: "Use hashes and careful handling to detect unintended changes." },
       { title: "Documentation", detail: "Record provenance, actions and observations in a repeatable way." },
@@ -517,4 +586,3 @@ function getFeaturedProduct() {
 function getProductBySlug(slug) {
   return TEKVEX_PRODUCTS.find((product) => product.slug === slug) || null;
 }
-
