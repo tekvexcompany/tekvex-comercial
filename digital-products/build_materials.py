@@ -9,10 +9,11 @@ from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import mm
+from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
-    Spacer, PageBreak, Table, TableStyle, KeepTogether, Preformatted, HRFlowable)
+    Spacer, PageBreak, Table, TableStyle, KeepTogether, Preformatted, HRFlowable, Flowable)
 from reportlab.platypus.tableofcontents import TableOfContents
 from xml.sax.saxutils import escape
 
@@ -28,6 +29,8 @@ NAVY = colors.HexColor('#10253F'); BLUE = colors.HexColor('#1677C8')
 CYAN = colors.HexColor('#25C2C7'); INK = colors.HexColor('#233247')
 MUTED = colors.HexColor('#65758B'); PALE = colors.HexColor('#EEF5FA')
 GREEN = colors.HexColor('#147D64')
+from deep_content import DEEP
+from worked_examples import WORKED
 
 # Fields are intentionally product-specific: scope, prerequisite, learning path,
 # guided lab, capstone and references are not inferred from price or title alone.
@@ -236,6 +239,7 @@ def styles_for():
     s=getSampleStyleSheet()
     s.add(ParagraphStyle(name='BodyTV',fontName='OpenSans',fontSize=9.15,leading=14,textColor=INK,spaceAfter=7))
     s.add(ParagraphStyle(name='SmallTV',fontName='OpenSans',fontSize=8,leading=11,textColor=MUTED))
+    s.add(ParagraphStyle(name='HeaderCellTV',fontName='OpenSans-Bold',fontSize=7.4,leading=10,textColor=colors.white))
     s.add(ParagraphStyle(name='H1TV',fontName='OpenSans-Bold',fontSize=19,leading=24,textColor=NAVY,spaceBefore=12,spaceAfter=10,keepWithNext=True))
     s.add(ParagraphStyle(name='H2TV',fontName='OpenSans-Bold',fontSize=12,leading=16,textColor=BLUE,spaceBefore=10,spaceAfter=5,keepWithNext=True))
     s.add(ParagraphStyle(name='H3TV',fontName='OpenSans-Bold',fontSize=9.5,leading=13,textColor=NAVY,spaceBefore=6,spaceAfter=3,keepWithNext=True))
@@ -280,8 +284,56 @@ def para(txt, style):
     return Paragraph(txt,style)
 def bullet(text, s):
     return Paragraph('•&nbsp;&nbsp;'+escape(text),s['BodyTV'])
+
+class SystemDiagram(Flowable):
+    """Compact original vector architecture graphic, one per product."""
+    def __init__(self, diagram, width, compact=False):
+        super().__init__(); self.title, self.nodes, self.edges = diagram; self.width=width; self.compact=compact; self.height=(53 if compact else 78)*mm
+    def draw(self):
+        c=self.canv; n=len(self.nodes); gap=7*mm; boxw=(self.width-gap*(n-1))/n; boxh=(23 if self.compact else 36)*mm; y=(12 if self.compact else 28)*mm
+        fills=[colors.HexColor('#EAF4FB'),colors.HexColor('#E8F6F5'),colors.HexColor('#F0EDFA'),colors.HexColor('#FFF4E8'),colors.HexColor('#F1F5F9')]
+        for i,item in enumerate(self.nodes):
+            title,detail=item.split('|',1); x=i*(boxw+gap)
+            c.setFillColor(fills[i%len(fills)]); c.setStrokeColor(colors.HexColor('#C5D7E6')); c.setLineWidth(.8)
+            c.roundRect(x,y,boxw,boxh,5,fill=1,stroke=1)
+            headsize=6.5 if self.compact else 7.2
+            c.setFillColor(NAVY); c.setFont('OpenSans-Bold',headsize)
+            lines=simpleSplit(title,'OpenSans-Bold',headsize,boxw-8)
+            ty=y+boxh-(9 if self.compact else 12)
+            for line in lines[:2]: c.drawCentredString(x+boxw/2,ty,line); ty-=9
+            divider=ty-(2 if self.compact else 5)
+            c.setStrokeColor(CYAN); c.setLineWidth(.8); c.line(x+5,divider,x+boxw-5,divider)
+            detailsize=5.7 if self.compact else 6.4
+            c.setFillColor(INK); c.setFont('OpenSans',detailsize)
+            dlines=simpleSplit(detail,'OpenSans',detailsize,boxw-9)
+            ty=divider-(7 if self.compact else 11)
+            for line in dlines[:(2 if self.compact else 4)]: c.drawCentredString(x+boxw/2,ty,line); ty-=7 if self.compact else 8
+            if i<n-1:
+                sx=x+boxw+1; ex=x+boxw+gap-1; cy=y+boxh/2
+                c.setStrokeColor(BLUE); c.setFillColor(BLUE); c.setLineWidth(1.2); c.line(sx,cy,ex-3,cy)
+                c.line(ex-3,cy,ex-6,cy+2); c.line(ex-3,cy,ex-6,cy-2)
+        c.setFillColor(MUTED); c.setFont('OpenSans',5.8 if self.compact else 6.2)
+        sequence='Flow: ' + '  ->  '.join(self.edges)
+        for i,line in enumerate(simpleSplit(sequence,'OpenSans',5.8 if self.compact else 6.2,self.width)[:2]):
+            c.drawString(0,(7 if self.compact else 14)*mm-i*8,line)
+        if not self.compact:
+            c.setFont('OpenSans',6.2)
+            c.drawString(0,5*mm,'Conceptual model · adapt boundaries and controls to the documented environment')
+
+def matrix_table(rows, widths, header, styles):
+    data=[[para(escape(x),styles['HeaderCellTV']) for x in header]]
+    data += [[para(escape(x),styles['SmallTV']) for x in row] for row in rows]
+    t=Table(data,colWidths=widths,repeatRows=1,hAlign='LEFT')
+    t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),NAVY),('TEXTCOLOR',(0,0),(-1,0),colors.white),('FONTNAME',(0,0),(-1,0),'OpenSans-Bold'),('GRID',(0,0),(-1,-1),.35,colors.HexColor('#D5E0EA')),('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),6),('RIGHTPADDING',(0,0),(-1,-1),6),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,PALE])]))
+    return t
+
+def concise(text, limit=42):
+    if len(text)<=limit: return text
+    cut=text[:limit-3].rsplit(' ',1)[0]
+    return cut+'...'
+
 def build(product, index):
-    s=styles_for(); path=OUT/f'{index:02d}-{product["slug"]}.pdf'; doc=GuideDoc(path,product,s)
+    s=styles_for(); deep=DEEP[product['slug']]; path=OUT/f'{index:02d}-{product["slug"]}.pdf'; doc=GuideDoc(path,product,s)
     story=[Spacer(1,45*mm),para('TEKVEX  /  PRACTICAL ENGINEERING SERIES',s['CoverEyebrow']),para(escape(product['name']),s['CoverTitle']),HRFlowable(width='26%',thickness=3,color=CYAN,hAlign='LEFT',spaceBefore=2,spaceAfter=14),para('A guided technical field manual for learning by doing',s['CoverSub']),Spacer(1,12*mm),para(f'<b>LEARNING LEVEL</b><br/>{escape(product["level"])}<br/><br/><b>FORMAT</b><br/>Self-paced guide + controlled practical lab',s['CoverSub']),Spacer(1,57*mm),para('Independent educational material. No certification or accreditation is implied.',s['CoverSub']),PageBreak()]
     story += [para('How to use this guide',s['H1TV']),para(escape(product['intro']),s['BodyTV']),para('<b>Learning objectives</b>',s['H2TV'])]
     story += [bullet(x,s) for x in product['objectives']]
@@ -290,20 +342,35 @@ def build(product, index):
     story += [toc,PageBreak(),para('Core concepts',s['H1TV'])]
     for title,body in product['chapters']:
         story += [para(escape(title),s['H2TV']),para(escape(body),s['BodyTV'])]
+    story += [PageBreak(),para('Advanced technical depth',s['H1TV'])]
+    for title,body in deep['modules']:
+        story += [para(escape(title),s['H2TV']),para(escape(body),s['BodyTV'])]
+    story += [PageBreak(),para('Technical system map',s['H1TV']),para(escape(deep['diagram'][0]),s['H2TV']),SystemDiagram(deep['diagram'],doc.width),para('Product-specific verification sequence',s['H2TV'])]
+    verification_diagram=('Selected acceptance tests in review order',[f'{name}|{concise(evidence)}' for name,evidence in deep['checks'][:4]],['baseline','run test','record proof'])
+    story += [SystemDiagram(verification_diagram,doc.width,compact=True),para('Read the system map left to right; each node represents a responsibility or boundary. The second diagram turns this guide’s acceptance checks into a repeatable verification sequence. Annotate both with actual owners, configuration and evidence before applying them to a real environment.',s['BodyTV']),para('Design questions',s['H2TV'])]
+    story += [bullet(q,s) for q in [f'Which component owns {deep["glossary"][0][0]} in this model?',f'What observable evidence would prove the boundary marked “{deep["checks"][0][0]}” is enforced?',f'Which failure or configuration drift could invalidate this diagram?']]
     story += [PageBreak(),para('Guided laboratory',s['H1TV']),para(escape(product['lab_title']),s['H2TV']),para('Work on a disposable or local environment. Record the starting state and take a snapshot when appropriate.',s['BodyTV'])]
     for i,step in enumerate(product['lab'],1): story.append(para(f'<b>Step {i}.</b> {escape(step)}',s['BodyTV']))
     story += [para('Command / design reference',s['H2TV']),Preformatted(product['code'],s['CodeTV']),para('Exercises & challenge prompts',s['H1TV'])]
     story += [para(f'<b>Challenge {i}.</b> {escape(item)}',s['BodyTV']) for i,item in enumerate(product['exercises'],1)]
+    scenario_title,scenario=deep['case']
+    story += [PageBreak(),para('Worked engineering scenario',s['H1TV']),para(escape(scenario_title),s['H2TV']),para(escape(scenario),s['BodyTV']),para('Analysis record',s['H2TV']),matrix_table([["Scope", "What is authorized and explicitly excluded?"],["Evidence", "Which observations support the current explanation?"],["Decision", "What is the smallest change that addresses the stated risk?"],["Verification", "What positive and negative tests demonstrate the intended behavior?"],["Residuals", "What assumptions, costs or risks remain after the change?"]],[30*mm,doc.width-30*mm],['Field','Questions to answer'],s)]
+    story += [para('Verification matrix',s['H1TV']),para('Treat each row as a testable claim. Record actual evidence, timestamp, environment and reviewer in your lab notes.',s['BodyTV']),matrix_table(deep['checks'],[35*mm,doc.width-35*mm],['Control area','Acceptance evidence'],s),para('Expert review prompts',s['H2TV'])]
+    story += [bullet(f'What would falsify the conclusion that {check[0].lower()} is working?',s) for check in deep['checks'][:3]]
+    answer_title,answer=WORKED[product['slug']]
+    story += [PageBreak(),para('Worked analysis and model answer',s['H1TV']),para(escape(answer_title),s['H2TV']),para(escape(answer),s['BodyTV']),para('Why this is a defensible answer',s['H2TV']),matrix_table([["Evidence", "Names observable facts and distinguishes them from assumptions."],["Scope", "Stays within the stated system and authorized exercise."],["Control", "Selects a narrow, owned change rather than broad access."],["Verification", "Defines a positive result and a failure/negative check."],["Limitations", "Leaves residual risk and uncertainty visible."]],[30*mm,doc.width-30*mm],['Quality','Review criterion'],s),para('Independent practice',s['H2TV'])]
+    story += [para(f'<b>Practice {i}.</b> Using the same case, change one assumption and write how the design and verification would change. Assumption to vary: {escape(check[0].lower())}.',s['BodyTV']) for i,check in enumerate(deep['checks'][:3],1)]
     story += [PageBreak(),para('Troubleshooting',s['H1TV'])]
     for issue,fix in product['trouble']:
         story += [para(escape(issue),s['H3TV']),para(escape(fix),s['BodyTV'])]
     story += [para('Final project',s['H1TV']),para(escape(product['capstone']),s['BodyTV']),para('Review checklist',s['H2TV'])]
     checklist=['Scope and assumptions are stated; all activity is authorized.','Commands and configuration are adapted to the target environment.','Evidence supports each conclusion; uncertainty is documented.','Changes can be reviewed, reproduced and rolled back where applicable.','Sensitive data and credentials are excluded from examples and reports.']
     story += [bullet(x,s) for x in checklist]
+    story += [para('Technical glossary',s['H1TV']),matrix_table(deep['glossary'],[40*mm,doc.width-40*mm],['Term','Working definition'],s)]
     story += [para('Conclusion',s['H1TV']),para('The most useful outcome is a repeatable method: make assumptions explicit, change one thing at a time, inspect the result, and keep evidence that another person can review. Treat this guide as a learning companion and verify version-specific details in the official documentation linked below.',s['BodyTV']),para('Technical references',s['H1TV'])]
     for label,url in product['refs']:
         safe=escape(label); story.append(para(f'<link href="{escape(url)}" color="#1677C8"><u>{safe}</u></link><br/><font size="7" color="#65758B">{escape(url)}</font>',s['BodyTV']))
-    story += [Spacer(1,5*mm),HRFlowable(width='100%',thickness=.7,color=colors.HexColor('#DDE7F0')),para('Version 1.0 · Prepared as an independent TekVex learning resource. Technical details evolve; consult the linked primary documentation before applying changes.',s['SmallTV'])]
+    story += [Spacer(1,5*mm),HRFlowable(width='100%',thickness=.7,color=colors.HexColor('#DDE7F0')),para('Expanded edition 2.0 · Prepared as an independent TekVex learning resource. Technical details evolve; consult the linked primary documentation before applying changes.',s['SmallTV'])]
     doc.multiBuild(story)
     return path
 

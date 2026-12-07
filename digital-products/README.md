@@ -1,10 +1,10 @@
 # TekVex Digital Product Guides
 
-Independent, English-language A4 field guides generated for the TekVex product catalog. Each guide contains product-specific concepts, a guided lab, exercises, troubleshooting, a capstone project, and linked technical references.
+Expanded, English-language A4 field guides generated for the TekVex product catalog. Each guide now contains product-specific core material, three advanced modules, two original vector diagrams, a guided lab, a worked engineering scenario with a model analysis, verification matrices, troubleshooting, a capstone project, a technical glossary, and linked references.
 
 ## Catalog and validation status
 
-Status for each file: **Generated; automated local PDF checks passed; specialist editorial/technical review pending.** Automated checks confirm that the PDF opens, has extractable text, embedded fonts, non-empty pages, expected product identity, and clickable reference annotations. These checks do not replace a subject-matter review or testing commands against every supported platform/version.
+Status for each file: **Expanded edition generated; automated local PDF checks passed; specialist editorial/technical review pending.** Each guide is 11 pages and approximately 3,000–3,300 words. Automated checks confirm that the PDF opens, has extractable text, embedded fonts, non-empty pages, expected product identity, two original diagrams, and clickable reference annotations. These checks do not replace a subject-matter review or testing commands against every supported platform/version.
 
 | # | Product | Catalog price | PDF | Description | Status |
 |---:|---|---:|---|---|---|
@@ -29,12 +29,12 @@ Status for each file: **Generated; automated local PDF checks passed; specialist
 
 ## Build and local quality checks
 
-The PDFs were generated with `build_materials.py` and ReportLab 5.1.3, using A4 pages and embedded Open Sans/DejaVu Sans Mono fonts. The build script expects ReportLab in `/tmp/tekvex-pdf-deps` and the listed system fonts.
+The PDFs were generated with `build_materials.py`, `deep_content.py`, `worked_examples.py` and ReportLab 5.1.3, using A4 pages and embedded Open Sans/DejaVu Sans Mono fonts. Product-specific expanded modules, acceptance checks, diagrams and worked examples live in the two content modules. The build expects ReportLab in `/tmp/tekvex-pdf-deps` and the listed system fonts.
 
 ```sh
 PYTHONPATH=/tmp/tekvex-pdf-deps python3 digital-products/build_materials.py
 ```
 
-Local validation used `pdfinfo`, `pdftotext`, `pdffonts` and `pdfinfo -url` on all 18 files. All generated files are five pages, contain selectable text, have no blank pages, include embedded fonts and have clickable reference links. Cover and body-page renders were visually inspected for clipping and layout issues.
+Local validation used `pdfinfo`, `pdftotext`, `pdffonts` and `pdfinfo -url` on all 18 files. All generated files are 11 pages, contain selectable text, have no blank pages, include embedded fonts and have clickable reference links. Cover, diagram, table and body-page renders were visually inspected for clipping and layout issues.
 
 Cybersecurity activities are limited to systems, networks, accounts and data owned by the learner or explicitly authorized for assessment. Examples use local/synthetic material. No certification, accreditation, partnership or guaranteed outcome is claimed.
