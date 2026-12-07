@@ -1,2 +1,8 @@
 /.premium-kits/
 /.premium-kits/**
+digital-products/*.pdf
+digital-products/**/*.pdf
+digital-products/*.zip
+digital-products/**/*.zip
+digital-products/*.py
+digital-products/**/*.py
