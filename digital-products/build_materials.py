@@ -25,10 +25,11 @@ pdfmetrics.registerFont(TTFont('OpenSans-Italic', str(FONT/'OpenSans-Italic.ttf'
 pdfmetrics.registerFont(TTFont('Code', '/usr/share/fonts/dejavu-sans-mono-fonts/DejaVuSansMono.ttf'))
 pdfmetrics.registerFontFamily('OpenSans', normal='OpenSans', bold='OpenSans-Bold', italic='OpenSans-Italic', boldItalic='OpenSans-Bold')
 
-NAVY = colors.HexColor('#10253F'); BLUE = colors.HexColor('#1677C8')
-CYAN = colors.HexColor('#25C2C7'); INK = colors.HexColor('#233247')
-MUTED = colors.HexColor('#65758B'); PALE = colors.HexColor('#EEF5FA')
-GREEN = colors.HexColor('#147D64')
+# TekVex editorial palette: carbon paper, restrained signal green, quiet graphite.
+NAVY = colors.HexColor('#101311'); BLUE = colors.HexColor('#1B9B61')
+CYAN = colors.HexColor('#3CF29C'); INK = colors.HexColor('#242925')
+MUTED = colors.HexColor('#68716B'); PALE = colors.HexColor('#EFF5F1')
+GREEN = colors.HexColor('#167A4B')
 from deep_content import DEEP
 from worked_examples import WORKED
 
@@ -237,17 +238,17 @@ dict(name='Distributed Architecture Design Course', slug='distributed-architectu
 
 def styles_for():
     s=getSampleStyleSheet()
-    s.add(ParagraphStyle(name='BodyTV',fontName='OpenSans',fontSize=9.15,leading=14,textColor=INK,spaceAfter=7))
-    s.add(ParagraphStyle(name='SmallTV',fontName='OpenSans',fontSize=8,leading=11,textColor=MUTED))
+    s.add(ParagraphStyle(name='BodyTV',fontName='OpenSans',fontSize=9.35,leading=14.4,textColor=INK,spaceAfter=8))
+    s.add(ParagraphStyle(name='SmallTV',fontName='OpenSans',fontSize=8.1,leading=11.5,textColor=MUTED))
     s.add(ParagraphStyle(name='HeaderCellTV',fontName='OpenSans-Bold',fontSize=7.4,leading=10,textColor=colors.white))
-    s.add(ParagraphStyle(name='H1TV',fontName='OpenSans-Bold',fontSize=19,leading=24,textColor=NAVY,spaceBefore=12,spaceAfter=10,keepWithNext=True))
-    s.add(ParagraphStyle(name='H2TV',fontName='OpenSans-Bold',fontSize=12,leading=16,textColor=BLUE,spaceBefore=10,spaceAfter=5,keepWithNext=True))
-    s.add(ParagraphStyle(name='H3TV',fontName='OpenSans-Bold',fontSize=9.5,leading=13,textColor=NAVY,spaceBefore=6,spaceAfter=3,keepWithNext=True))
-    s.add(ParagraphStyle(name='CodeTV',fontName='Code',fontSize=7.1,leading=10,textColor=colors.HexColor('#E7F1FC'),backColor=NAVY,borderColor=NAVY,borderWidth=0,borderPadding=9,leftIndent=8,rightIndent=8,spaceBefore=5,spaceAfter=9))
-    s.add(ParagraphStyle(name='CoverEyebrow',fontName='OpenSans-Bold',fontSize=10,leading=14,textColor=CYAN,spaceAfter=14))
-    s.add(ParagraphStyle(name='CoverTitle',fontName='OpenSans-Bold',fontSize=30,leading=36,textColor=colors.white,spaceAfter=18))
-    s.add(ParagraphStyle(name='CoverSub',fontName='OpenSans',fontSize=12,leading=18,textColor=colors.HexColor('#D9E7F5')))
-    s.add(ParagraphStyle(name='CalloutTV',fontName='OpenSans',fontSize=9,leading=13,textColor=NAVY,backColor=PALE,borderColor=CYAN,borderWidth=0,borderPadding=9,spaceBefore=4,spaceAfter=9))
+    s.add(ParagraphStyle(name='H1TV',fontName='OpenSans-Bold',fontSize=20,leading=25,textColor=NAVY,spaceBefore=13,spaceAfter=11,keepWithNext=True))
+    s.add(ParagraphStyle(name='H2TV',fontName='OpenSans-Bold',fontSize=12.2,leading=16.4,textColor=GREEN,spaceBefore=11,spaceAfter=5.5,keepWithNext=True))
+    s.add(ParagraphStyle(name='H3TV',fontName='OpenSans-Bold',fontSize=9.7,leading=13,textColor=NAVY,spaceBefore=7,spaceAfter=3,keepWithNext=True))
+    s.add(ParagraphStyle(name='CodeTV',fontName='Code',fontSize=7.1,leading=10,textColor=colors.HexColor('#E7F5EC'),backColor=NAVY,borderColor=NAVY,borderWidth=0,borderPadding=10,leftIndent=8,rightIndent=8,spaceBefore=5,spaceAfter=9))
+    s.add(ParagraphStyle(name='CoverEyebrow',fontName='OpenSans-Bold',fontSize=9.5,leading=14,textColor=CYAN,spaceAfter=14))
+    s.add(ParagraphStyle(name='CoverTitle',fontName='OpenSans-Bold',fontSize=31,leading=37,textColor=colors.white,spaceAfter=18))
+    s.add(ParagraphStyle(name='CoverSub',fontName='OpenSans',fontSize=11.5,leading=18,textColor=colors.HexColor('#C9D3CC')))
+    s.add(ParagraphStyle(name='CalloutTV',fontName='OpenSans',fontSize=9.1,leading=13.5,textColor=NAVY,backColor=PALE,borderColor=GREEN,borderWidth=0,borderPadding=10,spaceBefore=4,spaceAfter=9))
     return s
 
 class GuideDoc(BaseDocTemplate):
@@ -260,15 +261,22 @@ class GuideDoc(BaseDocTemplate):
         canvas.saveState(); w,h=A4
         if doc.page==1:
             canvas.setFillColor(NAVY); canvas.rect(0,0,w,h,fill=1,stroke=0)
-            canvas.setFillColor(BLUE); canvas.circle(w-20*mm,h-24*mm,28*mm,fill=1,stroke=0)
-            canvas.setFillColor(CYAN); canvas.circle(w-30*mm,h-37*mm,11*mm,fill=1,stroke=0)
-            canvas.setFillColor(colors.HexColor('#173954')); canvas.rect(0,0,w,18*mm,fill=1,stroke=0)
-            canvas.setFont('OpenSans',8); canvas.setFillColor(colors.HexColor('#C8D8E8')); canvas.drawString(20*mm,8*mm,'TEKVEX  /  DIGITAL FIELD GUIDE')
+            canvas.setStrokeColor(colors.HexColor('#29322C')); canvas.setLineWidth(.35)
+            for x in range(0,int(w),12): canvas.line(x,0,x,h)
+            for y in range(0,int(h),12): canvas.line(0,y,w,y)
+            canvas.setFillColor(colors.HexColor('#142119')); canvas.circle(w-19*mm,h-30*mm,41*mm,fill=1,stroke=0)
+            canvas.setStrokeColor(colors.HexColor('#24613F')); canvas.setLineWidth(1.1); canvas.circle(w-19*mm,h-30*mm,33*mm,fill=0,stroke=1)
+            canvas.setStrokeColor(CYAN); canvas.setLineWidth(1.7); canvas.line(0,h-64*mm,w-45*mm,h-64*mm)
+            canvas.setFillColor(CYAN); canvas.circle(w-45*mm,h-64*mm,2*mm,fill=1,stroke=0)
+            canvas.setFillColor(colors.HexColor('#151A17')); canvas.rect(0,0,w,18*mm,fill=1,stroke=0)
+            canvas.setFillColor(CYAN); canvas.rect(20*mm,8*mm,4*mm,4*mm,fill=1,stroke=0)
+            canvas.setFont('OpenSans-Bold',8); canvas.setFillColor(colors.HexColor('#C9D3CC')); canvas.drawString(28*mm,8*mm,'TEKVEX  /  TECHNICAL FIELD GUIDE')
         else:
-            canvas.setStrokeColor(colors.HexColor('#DDE7F0')); canvas.setLineWidth(.5); canvas.line(20*mm,h-12*mm,w-20*mm,h-12*mm)
-            canvas.setFont('OpenSans-Bold',8); canvas.setFillColor(NAVY); canvas.drawString(20*mm,h-9*mm,'TEKVEX')
+            canvas.setStrokeColor(colors.HexColor('#DCE5DE')); canvas.setLineWidth(.5); canvas.line(20*mm,h-12*mm,w-20*mm,h-12*mm)
+            canvas.setFillColor(GREEN); canvas.rect(20*mm,h-10.1*mm,2.8*mm,2.8*mm,fill=1,stroke=0)
+            canvas.setFont('OpenSans-Bold',8); canvas.setFillColor(NAVY); canvas.drawString(25*mm,h-9*mm,'TEKVEX')
             canvas.setFont('OpenSans',8); canvas.setFillColor(MUTED); canvas.drawRightString(w-20*mm,h-9*mm,self.product['name'])
-            canvas.line(20*mm,12*mm,w-20*mm,12*mm); canvas.drawString(20*mm,7*mm,'Independent educational material · Verify commands for your environment')
+            canvas.line(20*mm,12*mm,w-20*mm,12*mm); canvas.drawString(20*mm,7*mm,'FIELD GUIDE SERIES  /  Independent educational material')
             canvas.drawRightString(w-20*mm,7*mm,str(doc.page))
         canvas.restoreState()
     def afterFlowable(self, flowable):
@@ -278,7 +286,8 @@ class GuideDoc(BaseDocTemplate):
             if text in {'How to use this guide','Learning objectives','Prerequisites & setup','Contents','Exercises & challenge prompts','Review checklist'}:
                 return
             self.canv.bookmarkPage(key); self.canv.addOutlineEntry(text,key,level=level,closed=False)
-            self.notify('TOCEntry',(level,text,self.page,key))
+            if level == 0:
+                self.notify('TOCEntry',(level,text,self.page,key))
 
 def para(txt, style):
     return Paragraph(txt,style)
@@ -291,10 +300,10 @@ class SystemDiagram(Flowable):
         super().__init__(); self.title, self.nodes, self.edges = diagram; self.width=width; self.compact=compact; self.height=(53 if compact else 78)*mm
     def draw(self):
         c=self.canv; n=len(self.nodes); gap=7*mm; boxw=(self.width-gap*(n-1))/n; boxh=(23 if self.compact else 36)*mm; y=(12 if self.compact else 28)*mm
-        fills=[colors.HexColor('#EAF4FB'),colors.HexColor('#E8F6F5'),colors.HexColor('#F0EDFA'),colors.HexColor('#FFF4E8'),colors.HexColor('#F1F5F9')]
+        fills=[colors.HexColor('#F2F6F3'),colors.HexColor('#EAF3ED'),colors.HexColor('#F4F6F4'),colors.HexColor('#E8F0EA'),colors.HexColor('#F2F4F2')]
         for i,item in enumerate(self.nodes):
             title,detail=item.split('|',1); x=i*(boxw+gap)
-            c.setFillColor(fills[i%len(fills)]); c.setStrokeColor(colors.HexColor('#C5D7E6')); c.setLineWidth(.8)
+            c.setFillColor(fills[i%len(fills)]); c.setStrokeColor(colors.HexColor('#B8C8BC')); c.setLineWidth(.8)
             c.roundRect(x,y,boxw,boxh,5,fill=1,stroke=1)
             headsize=6.5 if self.compact else 7.2
             c.setFillColor(NAVY); c.setFont('OpenSans-Bold',headsize)
@@ -334,7 +343,7 @@ def concise(text, limit=42):
 
 def build(product, index):
     s=styles_for(); deep=DEEP[product['slug']]; path=OUT/f'{index:02d}-{product["slug"]}.pdf'; doc=GuideDoc(path,product,s)
-    story=[Spacer(1,45*mm),para('TEKVEX  /  PRACTICAL ENGINEERING SERIES',s['CoverEyebrow']),para(escape(product['name']),s['CoverTitle']),HRFlowable(width='26%',thickness=3,color=CYAN,hAlign='LEFT',spaceBefore=2,spaceAfter=14),para('A guided technical field manual for learning by doing',s['CoverSub']),Spacer(1,12*mm),para(f'<b>LEARNING LEVEL</b><br/>{escape(product["level"])}<br/><br/><b>FORMAT</b><br/>Self-paced guide + controlled practical lab',s['CoverSub']),Spacer(1,57*mm),para('Independent educational material. No certification or accreditation is implied.',s['CoverSub']),PageBreak()]
+    story=[Spacer(1,45*mm),para('TEKVEX  /  PRACTICAL ENGINEERING SERIES',s['CoverEyebrow']),para(escape(product['name']),s['CoverTitle']),HRFlowable(width='26%',thickness=3,color=CYAN,hAlign='LEFT',spaceBefore=2,spaceAfter=14),para('An engineering field guide for understanding the system, testing its boundaries, and keeping evidence.',s['CoverSub']),Spacer(1,12*mm),para(f'<b>LEARNING LEVEL</b><br/>{escape(product["level"])}<br/><br/><b>EDITION</b><br/>Expanded field guide · theory, lab, worked analysis and review workbook',s['CoverSub']),Spacer(1,57*mm),para('Independent educational material. No certification or accreditation is implied.',s['CoverSub']),PageBreak()]
     story += [para('How to use this guide',s['H1TV']),para(escape(product['intro']),s['BodyTV']),para('<b>Learning objectives</b>',s['H2TV'])]
     story += [bullet(x,s) for x in product['objectives']]
     story += [para('Prerequisites & setup',s['H2TV']),para(escape(product['prereq']),s['BodyTV']),para('<b>Safety and scope.</b> Use only systems, data, accounts and networks you own or are explicitly authorized to assess. Keep experiments isolated, use synthetic data, and stop if an activity crosses the agreed scope. Back up important work before configuration changes.',s['CalloutTV']),para('Contents',s['H1TV'])]
@@ -360,9 +369,18 @@ def build(product, index):
     answer_title,answer=WORKED[product['slug']]
     story += [PageBreak(),para('Worked analysis and model answer',s['H1TV']),para(escape(answer_title),s['H2TV']),para(escape(answer),s['BodyTV']),para('Why this is a defensible answer',s['H2TV']),matrix_table([["Evidence", "Names observable facts and distinguishes them from assumptions."],["Scope", "Stays within the stated system and authorized exercise."],["Control", "Selects a narrow, owned change rather than broad access."],["Verification", "Defines a positive result and a failure/negative check."],["Limitations", "Leaves residual risk and uncertainty visible."]],[30*mm,doc.width-30*mm],['Quality','Review criterion'],s),para('Independent practice',s['H2TV'])]
     story += [para(f'<b>Practice {i}.</b> Using the same case, change one assumption and write how the design and verification would change. Assumption to vary: {escape(check[0].lower())}.',s['BodyTV']) for i,check in enumerate(deep['checks'][:3],1)]
+    story += [PageBreak(),para('Technical deep-dive studio',s['H1TV']),para('Turn the advanced modules into reviewable engineering artifacts. Complete the traces with the product’s own lab system and keep every claim tied to observable evidence.',s['BodyTV'])]
+    for i,(title,body) in enumerate(deep['modules'],1):
+        term=deep['glossary'][(i-1)%len(deep['glossary'])][0]
+        story += [para(f'{i:02d} / {escape(title)}',s['H2TV']),para(f'<b>Trace the mechanism.</b> Start with the system state before this operation and follow the transition to its observable result. Mark who or what owns <b>{escape(term)}</b>, which inputs cross a boundary, and which component is allowed to make the change. State the precondition, invariant and expected output. Then write three tests: a normal case, a rejected or malformed case, and a boundary case. For each one, specify the fixture, expected behavior and evidence artifact. Include a failure that leaves the outcome uncertain and describe how the operator can recover without guessing. Finish with one assumption that, if false, would make this design inappropriate.',s['BodyTV'])]
+    case_title,_=deep['case']
+    story += [para('Scenario expansion / from example to design review',s['H2TV']),para(f'<b>Case:</b> {escape(case_title)}. Reconstruct the worked scenario as a sequence of decisions. First define the authorized system and user-visible outcome. List the facts that are directly observed, assumptions still unverified, and evidence needed to distinguish plausible explanations. Mark the system boundary, data owner, identity or process that initiates the change, and each durable side effect. Tie the proposed control to one of the product-specific acceptance claims rather than introducing a wider change.',s['BodyTV']),para('Challenge the approach with a second input, a duplicate or repeated action, a denied identity, an unavailable dependency, and a recovery after partial completion. State which tests are read-only and which mutate state. For every mutation, name its rollback or compensating action. Decide what should be logged, what must be redacted, and which operator receives an alert if the result cannot be reconciled. The final review note should state what the evidence proves, what it only suggests, and which residual risk needs an owner.',s['BodyTV']),para('<b>Review note.</b> Record the system boundary, invariant, partial-failure behavior, recovery path and evidence artifact beside the decision. Include the environment, timestamp and reviewer; separate what the evidence proves from what it only suggests.',s['CalloutTV'])]
     story += [PageBreak(),para('Troubleshooting',s['H1TV'])]
     for issue,fix in product['trouble']:
         story += [para(escape(issue),s['H3TV']),para(escape(fix),s['BodyTV'])]
+    story += [para('Field workbook',s['H1TV']),para('A repeatable protocol for turning the guide into an auditable engineering result.',s['BodyTV']),para('01 / Define the exercise',s['H2TV']),para(f'<b>Target:</b> {escape(product["lab_title"])}. State the exact host, application, dataset or design under review. Record ownership and authorization, environment and version, starting configuration, assumptions, exclusions, and the reason for the exercise. Use synthetic data and a disposable environment when practical. This boundary statement keeps a useful lab from quietly turning into a different assessment.',s['BodyTV']),para('02 / Capture a baseline',s['H2TV']),para('Before changing state, preserve enough information to compare before and after: version identifiers, relevant configuration, expected behavior, current behavior, and a recovery point. Separate observations from interpretation. Record the command or interface used, timestamp, environment, and any limitation that could affect the result. If the baseline is incomplete, mark the gap instead of treating an unknown as a pass.',s['BodyTV']),para('03 / Make one controlled change',s['H2TV']),para('Connect each change to a specific acceptance check below. Write the intended effect, affected component, owner, dependency, rollback condition and observable success signal before applying it. Change one variable at a time where possible. A broad cleanup may make the result look better while making cause and effect impossible to establish. Keep the original state until the new behavior has been checked.',s['BodyTV']),para('04 / Prove behavior in both directions',s['H2TV']),para('For every claimed control, define a positive case that should work and a negative case that should be denied or rejected. Include at least one boundary condition and one recovery or failure scenario. A configuration value alone does not prove runtime behavior; pair configuration inspection with an end-to-end observation appropriate to this product. Do not use a real third-party system or real sensitive data for these exercises.',s['BodyTV']),para('Acceptance tests to complete',s['H2TV']),matrix_table([[name, evidence, 'Pass / fail / unknown; attach artifact and note the environment.'] for name,evidence in deep['checks']],[31*mm,doc.width-66*mm,35*mm],['Claim','Expected evidence','Observed result'],s),para('05 / Record, review and recover',s['H2TV']),para('Preserve the smallest evidence set that lets another practitioner reproduce the conclusion: redacted command output, configuration diff, test inputs and results, relevant timestamps, tool versions and reviewer notes. Exclude secrets and unnecessary personal data. If a test fails, keep the failure evidence; do not rerun until a favorable result appears without explaining the changed condition. Restore the baseline when the lab is complete and verify the rollback.',s['BodyTV']),para('Review questions',s['H2TV'])]
+    story += [bullet(q,s) for q in [f'Which observation would disprove the current conclusion about {name.lower()}?' for name,_ in deep['checks'][:3]]]
+    story += [para('Evidence log / copy into your lab notebook',s['H2TV']),matrix_table([['','','','','',''],['','','','','',''],['','','','','','']],[28*mm,34*mm,27*mm,27*mm,26*mm,28*mm],['Scope / owner','Change / test','Expected','Observed','Evidence ref.','Reviewer / date'],s)]
     story += [para('Final project',s['H1TV']),para(escape(product['capstone']),s['BodyTV']),para('Review checklist',s['H2TV'])]
     checklist=['Scope and assumptions are stated; all activity is authorized.','Commands and configuration are adapted to the target environment.','Evidence supports each conclusion; uncertainty is documented.','Changes can be reviewed, reproduced and rolled back where applicable.','Sensitive data and credentials are excluded from examples and reports.']
     story += [bullet(x,s) for x in checklist]
@@ -370,7 +388,7 @@ def build(product, index):
     story += [para('Conclusion',s['H1TV']),para('The most useful outcome is a repeatable method: make assumptions explicit, change one thing at a time, inspect the result, and keep evidence that another person can review. Treat this guide as a learning companion and verify version-specific details in the official documentation linked below.',s['BodyTV']),para('Technical references',s['H1TV'])]
     for label,url in product['refs']:
         safe=escape(label); story.append(para(f'<link href="{escape(url)}" color="#1677C8"><u>{safe}</u></link><br/><font size="7" color="#65758B">{escape(url)}</font>',s['BodyTV']))
-    story += [Spacer(1,5*mm),HRFlowable(width='100%',thickness=.7,color=colors.HexColor('#DDE7F0')),para('Expanded edition 2.0 · Prepared as an independent TekVex learning resource. Technical details evolve; consult the linked primary documentation before applying changes.',s['SmallTV'])]
+    story += [Spacer(1,5*mm),HRFlowable(width='100%',thickness=.7,color=colors.HexColor('#DCE5DE')),para('Expanded edition 3.1 · Prepared as an independent TekVex learning resource. Technical details evolve; consult the linked primary documentation before applying changes.',s['SmallTV'])]
     doc.multiBuild(story)
     return path
 

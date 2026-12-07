@@ -1320,3 +1320,23 @@ p {
 .catalog-sort-label select { min-height: 44px; width: 100%; }
 .is-disabled[aria-disabled="true"] { opacity: .62; cursor: not-allowed; filter: saturate(.65); }
 .checkout-placeholder:disabled { opacity: .58; cursor: not-allowed; filter: saturate(.7); }
+
+/* TekVex product motion previews */
+.detail-film { display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(2rem,5vw,5rem);align-items:center;margin:clamp(3rem,7vw,6rem) 0;padding:clamp(1.2rem,3.2vw,2.6rem);border:1px solid #2b342e;background:radial-gradient(ellipse at 12% 0,rgba(47,217,138,.09),transparent 52%),#101311; }
+.detail-film-copy h2 { max-width:13ch;margin:.75rem 0;font-size:clamp(1.7rem,3vw,2.55rem);letter-spacing:-.045em; }
+.detail-film-copy > p { max-width:36ch;font-size:.9rem;line-height:1.75; }
+.film-track { position:relative;display:flex;justify-content:space-between;align-items:center;max-width:290px;margin:1.8rem 0 1rem; }
+.film-track::before { position:absolute;left:0;right:0;top:50%;height:1px;background:#35453a;content:""; }
+.film-track span { position:relative;width:9px;height:9px;border:1px solid var(--signal);border-radius:50%;background:#111612; }
+.film-track span:first-child { animation:film-signal 3s ease-in-out infinite; }
+.film-track span:nth-child(2) { animation:film-signal 3s ease-in-out 1s infinite; }
+.film-track span:nth-child(3) { animation:film-signal 3s ease-in-out 2s infinite; }
+@keyframes film-signal { 0%,100% { background:#111612;box-shadow:none;transform:scale(1); } 35%,65% { background:var(--signal);box-shadow:0 0 16px rgba(47,217,138,.55);transform:scale(1.25); } }
+.film-topics { display:grid;gap:.55rem; }
+.film-topics > div { display:grid;grid-template-columns:28px 1fr;gap:.55rem;align-items:baseline;color:#dbe3dc;font-size:.78rem; }
+.film-topics > div span { color:var(--signal);font:.62rem var(--font-mono); }
+.detail-film-frame { min-width:0;position:relative;border:1px solid #354239;background:#090b0a;box-shadow:0 22px 60px rgba(0,0,0,.25); }
+.detail-film-frame video { display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0a0c0b; }
+.film-caption { display:block;padding:.72rem .9rem;border-top:1px solid #29332c;color:#929c95;font:.58rem var(--font-mono);letter-spacing:.1em; }
+@media(max-width:760px) { .detail-film { grid-template-columns:1fr;gap:1.6rem; }.detail-film-copy > p { max-width:55ch; } }
+@media(prefers-reduced-motion:reduce) { .film-track span { animation:none !important; }.film-track span:first-child { background:var(--signal); } }
