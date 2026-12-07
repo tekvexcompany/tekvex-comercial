@@ -396,7 +396,12 @@ const TEKVEX_PRODUCTS = [
       { title: "Threat Scenarios", detail: "Ask concrete questions about misuse, failure and exposure." },
       { title: "Prioritized Mitigations", detail: "Turn observations into proportionate engineering actions." },
     ],
-    included: ["Technical guide (PDF)", "System modeling worksheets", "Review prompts", "Facilitator checklist"],
+    included: ["Technical guide (PDF)", "System modeling worksheets", "Review prompts", "Facilitator checklist", "Local threat-model validator", "Two complete synthetic labs and case study", "Versioned resource pack and update log"],
+    premiumKit: {
+      title: "Model the system. Validate the reasoning.",
+      description: "A local appointment-service project with a data-flow diagram, structured threat model, validator script, two guided labs, and a synthetic case study. Includes a versioned changelog and three future lesson outlines; recorded video lessons are not part of this pack.",
+      items: ["JSON threat model and editable Mermaid data-flow diagram", "Python validator for scope, flow, asset, and mitigation references", "Two step-by-step labs with expected outcomes and cleanup", "Tenant-boundary export case study with verification plan", "Version 1.0.0 changelog and update policy"]
+    },
     faq: [{ q: "Do I need a specific threat modeling framework?", a: "No. The lab teaches a repeatable reasoning process and introduces common terminology without requiring a particular tool." }],
     checkoutUrl: "",
   },
@@ -446,7 +451,12 @@ const TEKVEX_PRODUCTS = [
       { title: "Inspection Tools", detail: "Use standard utilities to answer focused questions about a binary." },
       { title: "Analysis Boundaries", detail: "Distinguish static observations from conclusions about runtime behavior." },
     ],
-    included: ["Technical guide (PDF)", "Compiled sample exercises", "Tool command reference", "Analysis worksheet"],
+    included: ["Technical guide (PDF)", "Compiled sample exercises", "Tool command reference", "Analysis worksheet", "Read-only ELF inspection tool", "Two complete local labs and synthetic case study", "Versioned resource pack and update log"],
+    premiumKit: {
+      title: "Inspect known samples. Keep claims evidence-based.",
+      description: "A harmless C sample, read-only ELF reporter, two reproducible labs, and a synthetic investigation case. Includes a versioned changelog and three future lesson outlines; recorded video lessons are not part of this pack.",
+      items: ["C source for a fixed-output sample with no file or network actions", "Python ELF header and section reporter with input bounds", "Build-and-map and debug-versus-stripped labs", "Synthetic update-helper investigation case", "Version 1.0.0 changelog and update policy"]
+    },
     faq: [{ q: "Do I need reverse engineering experience?", a: "No. The lab introduces basic binary inspection and is not a full reverse engineering or malware analysis course." }],
     checkoutUrl: "",
   },
@@ -473,7 +483,12 @@ const TEKVEX_PRODUCTS = [
       { title: "Human Oversight", detail: "Add review gates for consequential actions and clear escalation paths." },
       { title: "Build Lab", detail: "Assemble a small documented workflow with a test plan and operating checklist." }
     ],
-    included: ["Self-paced course modules", "Agent architecture workbook", "Build-lab exercises", "Evaluation scorecards", "Safety and operations checklist"],
+    included: ["Self-paced course modules", "Agent architecture workbook", "Build-lab exercises", "Evaluation scorecards", "Safety and operations checklist", "Runnable provider-free agent project", "Local evaluation harness and case pack", "Versioned resource pack and update log"],
+    premiumKit: {
+      title: "Build bounded agents, then measure them.",
+      description: "A provider-free reference agent with validated read-only retrieval, a local evaluation harness, adversarial case material, and future lesson outlines. No API key is needed for the included project; recorded video lessons are not part of this pack.",
+      items: ["Python agent reference with fixed tool boundary and source IDs", "Local evaluation runner and JSONL case set", "Guided retrieval, injection, validation, and handoff labs", "Synthetic research-assistant case study and evaluation plan", "Version 1.0.0 changelog and update policy"]
+    },
     faq: [
       { q: "Does this include a hosted AI agent?", a: "No. It is a course and implementation kit for building and evaluating your own agent workflow." },
       { q: "Do I need a paid model API?", a: "The design material can be followed without one. Some optional implementation exercises may require an account with your chosen provider." }
@@ -503,7 +518,12 @@ const TEKVEX_PRODUCTS = [
       { title: "Observability", detail: "Connect logs, metrics and traces to system behavior across service boundaries." },
       { title: "Recovery Exercise", detail: "Work through an incident scenario and produce a practical recovery plan." }
     ],
-    included: ["Guided systems lab", "Architecture and sequence diagram templates", "Failure scenario exercises", "Review checklists", "Glossary and reference guide"],
+    included: ["Guided systems lab", "Architecture and sequence diagram templates", "Failure scenario exercises", "Review checklists", "Glossary and reference guide", "Runnable event-processing simulation", "Two complete failure labs and case study", "Versioned resource pack and update log"],
+    premiumKit: {
+      title: "Make retries, duplicates, and uncertainty visible.",
+      description: "A local order-flow simulation, queue trace tool, two guided failure labs, and a synthetic payment-timeout case. Includes future lesson outlines; recorded video lessons are not part of this pack.",
+      items: ["Python event consumer and explicit reconciliation flow", "Deterministic synthetic trace for duplicate delivery", "Labs for idempotency and unknown payment outcomes", "Order-processing case study with recovery notes", "Version 1.0.0 changelog and update policy"]
+    },
     faq: [
       { q: "Is this tied to a specific cloud platform?", a: "No. The core models are platform-neutral; examples focus on broadly used service patterns." },
       { q: "Will I deploy a production system?", a: "The lab develops design and operational reasoning. It does not provide hosted infrastructure or production deployment." }
@@ -532,7 +552,12 @@ const TEKVEX_PRODUCTS = [
       { title: "Evaluation Pack", detail: "Create representative cases and record quality and failure behavior." },
       { title: "Operations Notes", detail: "Plan logging, cost visibility, versioning and human escalation." }
     ],
-    included: ["Agent design canvases", "Tool contract templates", "Workflow and review diagrams", "Evaluation case worksheets", "Prototype launch checklist"],
+    included: ["Agent design canvases", "Tool contract templates", "Workflow and review diagrams", "Evaluation case worksheets", "Prototype launch checklist", "Runnable host-side tool scaffold", "Two complete prototype labs and case study", "Versioned resource pack and update log"],
+    premiumKit: {
+      title: "Start with a bounded, reviewable agent scaffold.",
+      description: "Reusable JSON design cards, a local mock tool-dispatch project, pilot checklist, evaluation materials, and future lesson outlines. No provider account is required for the scaffold; recorded video lessons are not part of this pack.",
+      items: ["Task brief and tool-contract JSON templates", "Python scaffold that validates tool permissions and arguments", "Scope/contracts and mock-pilot labs", "Public-document triage case study and pilot checklist", "Version 1.0.0 changelog and update policy"]
+    },
     faq: [
       { q: "Is this a ready-to-run autonomous agent?", a: "No. It is a reusable design and implementation starter kit. You adapt, build and operate the agent in your environment." },
       { q: "Are API credits included?", a: "No. Any provider usage is arranged and billed directly through the provider you select." }
@@ -561,7 +586,12 @@ const TEKVEX_PRODUCTS = [
       { title: "Scale and Reliability", detail: "Identify bottlenecks, failure domains and reasonable resilience patterns." },
       { title: "Design Review", detail: "Present alternatives, tradeoffs, risks and open decisions in an architecture proposal." }
     ],
-    included: ["Self-paced course modules", "Architecture canvases", "Design review rubric", "Example system proposals", "Decision record templates"],
+    included: ["Self-paced course modules", "Architecture canvases", "Design review rubric", "Example system proposals", "Decision record templates", "Editable Mermaid architecture views", "Capacity worksheet tool and two design labs", "Versioned resource pack and update log"],
+    premiumKit: {
+      title: "Trace requirements into reviewable architecture.",
+      description: "Editable architecture templates, a transparent workload estimator, two design labs, and a synthetic subscription-billing case. Includes future lesson outlines; recorded video lessons are not part of this pack.",
+      items: ["Mermaid context view, quality-scenario CSV, and ADR template", "Python capacity estimator with explicit assumptions and exclusions", "Requirements-to-view and capacity/failure labs", "Subscription-billing case study with alternatives and failure behavior", "Version 1.0.0 changelog and update policy"]
+    },
     faq: [
       { q: "Is this a certification course?", a: "No. It is practical learning material and does not issue an accredited certification." },
       { q: "Does it focus on microservices only?", a: "No. The course compares service-based and simpler architectures so the design can fit the problem." }
