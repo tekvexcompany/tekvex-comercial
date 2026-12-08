@@ -28,6 +28,14 @@
       article.appendChild(createCorner(corner));
     });
 
+    const cover = document.createElement("img");
+    cover.className = "product-card-cover";
+    cover.src = "digital-products/previews/" + encodeURIComponent(product.slug) + ".jpg";
+    cover.alt = "";
+    cover.loading = "lazy";
+    cover.decoding = "async";
+    article.appendChild(cover);
+
     const top = document.createElement("div");
     top.className = "product-card-top";
     const category = document.createElement("span");
@@ -62,18 +70,22 @@
     meta.appendChild(level);
     article.appendChild(meta);
 
+    const actions = document.createElement("div");
+    actions.className = "product-card-actions";
+    actions.appendChild(createCheckoutLink(product, "btn btn-primary", "Buy now"));
+
     const link = document.createElement("a");
-    addClass(link, "btn btn-secondary btn-block");
-    link.style.marginTop = "0.75rem";
+    addClass(link, "btn btn-secondary");
     link.href = "product.html?slug=" + encodeURIComponent(product.slug);
-    link.textContent = "Explore offer & details";
+    link.textContent = "Product details";
     link.dataset.trackView = product.id;
     link.addEventListener("click", function () {
       if (window.TekVexAnalytics) {
         window.TekVexAnalytics.trackEvent("view_product", { id: product.id });
       }
     });
-    article.appendChild(link);
+    actions.appendChild(link);
+    article.appendChild(actions);
 
     return article;
   }

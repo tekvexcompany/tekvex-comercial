@@ -28,3 +28,11 @@ build/
 .vercel
 .env*
 /.premium-kits/
+
+# Paid product deliverables and private material generators stay outside the public repo
+/digital-products/*.pdf
+/digital-products/*.zip
+/digital-products/build_materials.py
+/digital-products/build_previews.py
+/digital-products/deep_content.py
+/digital-products/worked_examples.py

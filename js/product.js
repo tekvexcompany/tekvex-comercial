@@ -59,6 +59,9 @@
     document.getElementById("og-url-tag").setAttribute("content", url);
     document.getElementById("twitter-title-tag").setAttribute("content", title);
     document.getElementById("twitter-desc-tag").setAttribute("content", product.shortDescription);
+    const productImage = "https://www.tekvexloja.com/digital-products/previews/" + encodeURIComponent(product.slug) + ".jpg";
+    document.getElementById("og-image-tag").setAttribute("content", productImage);
+    document.getElementById("twitter-image-tag").setAttribute("content", productImage);
     document.getElementById("breadcrumb-current").textContent = product.name;
     document.getElementById("og-type-tag").setAttribute("content", "product");
     const structuredData = document.createElement("script");

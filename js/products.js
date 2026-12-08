@@ -90,7 +90,7 @@ const TEKVEX_PRODUCTS = [
         a: "No. It's a written technical guide and lab, designed to be followed at your own pace and referenced later.",
       },
     ],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/gsdq6",
   },
   {
     id: "linux-security",
@@ -133,7 +133,7 @@ const TEKVEX_PRODUCTS = [
         a: "The core concepts apply across distributions; examples are shown on widely-used systems and noted where behavior differs.",
       },
     ],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/9vGaM",
   },
   {
     id: "cybersecurity-foundations",
@@ -165,7 +165,7 @@ const TEKVEX_PRODUCTS = [
         a: "No. This is a self-paced technical resource, not a certification or accredited course.",
       },
     ],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/0I51k",
   },
   {
     id: "c-lowlevel",
@@ -198,7 +198,7 @@ const TEKVEX_PRODUCTS = [
         a: "No. You need general programming experience; C fundamentals are taught from the ground up in the context of the low-level concepts.",
       },
     ],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/j2wED",
   },
   {
     id: "networking-fundamentals",
@@ -223,7 +223,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Network mapping exercises", "Troubleshooting worksheets", "Command reference"],
     faq: [{ q: "Do I need network hardware?", a: "No. The exercises use everyday network access and standard command-line tools; optional diagrams help you map your own setup." }],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/QZ9jL",
   },
   {
     id: "web-application-security",
@@ -248,7 +248,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Controlled review exercises", "Application security checklist", "Reference glossary"],
     faq: [{ q: "Does this teach attacks against live websites?", a: "No. The material focuses on defensive understanding and controlled examples. Practice only in environments you own or are authorized to assess." }],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/r9kto",
   },
   {
     id: "docker-container-security",
@@ -273,7 +273,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Container hardening checklist", "Configuration exercises", "Command reference"],
     faq: [{ q: "Do I need a cloud account?", a: "No. The lab is designed for a local container runtime; cloud deployment is not required." }],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/VBgqA",
   },
   {
     id: "git-secure-workflow",
@@ -298,7 +298,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Workflow exercises", "Review checklist", "Git command reference"],
     faq: [{ q: "Can I use this on a personal project?", a: "Yes. The workflow applies to both individual projects and collaborative repositories." }],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/YnkyD",
   },
   {
     id: "linux-networking-firewall",
@@ -323,7 +323,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Firewall planning worksheet", "Hands-on lab scenarios", "Command reference"],
     faq: [{ q: "Can I practice on my main computer?", a: "A virtual machine or disposable test system is recommended so firewall experiments cannot interrupt your normal connectivity." }],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/QMVLs",
   },
   {
     id: "python-security-automation",
@@ -348,7 +348,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Script-building exercises", "Starter examples", "Automation checklist"],
     faq: [{ q: "Is this an offensive security toolkit?", a: "No. The examples focus on routine defensive analysis and authorized systems." }],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/4sNrt",
   },
   {
     id: "digital-forensics-fundamentals",
@@ -373,7 +373,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Sample artifact exercises", "Evidence handling worksheet", "Reference glossary"],
     faq: [{ q: "Can this replace professional forensic training?", a: "No. It is an educational introduction and does not qualify someone to conduct formal investigations or provide expert testimony." }],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/5cbB2",
   },
   {
     id: "threat-modeling",
@@ -403,7 +403,7 @@ const TEKVEX_PRODUCTS = [
       items: ["JSON threat model and editable Mermaid data-flow diagram", "Python validator for scope, flow, asset, and mitigation references", "Two step-by-step labs with expected outcomes and cleanup", "Tenant-boundary export case study with verification plan", "Version 1.0.0 changelog and update policy"]
     },
     faq: [{ q: "Do I need a specific threat modeling framework?", a: "No. The lab teaches a repeatable reasoning process and introduces common terminology without requiring a particular tool." }],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/Ic3TH",
   },
   {
     id: "secure-home-network",
@@ -428,7 +428,7 @@ const TEKVEX_PRODUCTS = [
     ],
     included: ["Technical guide (PDF)", "Home network inventory sheet", "Configuration checklist", "Plain-language glossary"],
     faq: [{ q: "Will this work with any router?", a: "The concepts are broadly applicable, though menu names and available options vary by manufacturer and model." }],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/EK49e",
   },
   {
     id: "memory-binary-analysis",
@@ -458,7 +458,7 @@ const TEKVEX_PRODUCTS = [
       items: ["C source for a fixed-output sample with no file or network actions", "Python ELF header and section reporter with input bounds", "Build-and-map and debug-versus-stripped labs", "Synthetic update-helper investigation case", "Version 1.0.0 changelog and update policy"]
     },
     faq: [{ q: "Do I need reverse engineering experience?", a: "No. The lab introduces basic binary inspection and is not a full reverse engineering or malware analysis course." }],
-    checkoutUrl: "",
+    checkoutUrl: "https://payhip.com/b/zmvYj",
   },
   {
     id: "ai-agents-engineering-course",
@@ -493,7 +493,7 @@ const TEKVEX_PRODUCTS = [
       { q: "Does this include a hosted AI agent?", a: "No. It is a course and implementation kit for building and evaluating your own agent workflow." },
       { q: "Do I need a paid model API?", a: "The design material can be followed without one. Some optional implementation exercises may require an account with your chosen provider." }
     ],
-    checkoutUrl: ""
+    checkoutUrl: "https://payhip.com/b/M5akI"
   },
   {
     id: "distributed-systems-lab",
@@ -528,7 +528,7 @@ const TEKVEX_PRODUCTS = [
       { q: "Is this tied to a specific cloud platform?", a: "No. The core models are platform-neutral; examples focus on broadly used service patterns." },
       { q: "Will I deploy a production system?", a: "The lab develops design and operational reasoning. It does not provide hosted infrastructure or production deployment." }
     ],
-    checkoutUrl: ""
+    checkoutUrl: "https://payhip.com/b/wGYsD"
   },
   {
     id: "ai-agent-starter-kit",
@@ -562,7 +562,7 @@ const TEKVEX_PRODUCTS = [
       { q: "Is this a ready-to-run autonomous agent?", a: "No. It is a reusable design and implementation starter kit. You adapt, build and operate the agent in your environment." },
       { q: "Are API credits included?", a: "No. Any provider usage is arranged and billed directly through the provider you select." }
     ],
-    checkoutUrl: ""
+    checkoutUrl: "https://payhip.com/b/gUndY"
   },
   {
     id: "distributed-architecture-course",
@@ -596,7 +596,7 @@ const TEKVEX_PRODUCTS = [
       { q: "Is this a certification course?", a: "No. It is practical learning material and does not issue an accredited certification." },
       { q: "Does it focus on microservices only?", a: "No. The course compares service-based and simpler architectures so the design can fit the problem." }
     ],
-    checkoutUrl: ""
+    checkoutUrl: "https://payhip.com/b/vf2SE"
   },
 ];
 
