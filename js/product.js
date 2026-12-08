@@ -14,7 +14,7 @@
   function actionFor(product) {
     const checkout = checkoutFor(product);
     return checkout
-      ? { url: checkout, label: "Get instant access", note: "Secure checkout · One-time payment · Digital delivery", checkout: true }
+      ? { url: checkout, label: "Continue to Payhip", note: "Secure Payhip checkout · One-time payment · Delivery details shown at checkout", checkout: true }
       : { url: "", label: "Purchase link coming soon", note: "This product’s individual Payhip checkout link will be added here when available.", checkout: false };
   }
 
